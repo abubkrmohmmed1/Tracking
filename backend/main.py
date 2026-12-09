@@ -120,7 +120,10 @@ def serve_page(page_name: str):
     if not path.exists():
         raise HTTPException(status_code=404, detail="الصفحة غير موجودة")
     return FileResponse(path)
-
+    
+@app.api_route("/health", methods=["GET", "HEAD"])
+def health():
+    return {"status": "ok"}
 
 app.mount("/css", StaticFiles(directory=str(FRONTEND_DIR / "css")), name="css")
 app.mount("/js", StaticFiles(directory=str(FRONTEND_DIR / "js")), name="js")
