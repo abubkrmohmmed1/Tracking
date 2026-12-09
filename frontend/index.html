@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>تسجيل الدخول — الوكيل الذكي لشركة الأفق للسفر والسياحة</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <main class="login-page">
+    <section class="login-card">
+      <div class="login-logo" aria-hidden="true"><img src="images\logo.png"></div>
+      <h1 class="login-title">الوكيل الذكي لتدريب وتطوير موظفي شركة الأفق</h1>
+      <p class="login-subtitle">شركة الأفق للسفر والسياحة — نظام التدريب والتطوير</p>
+      <div id="login-error" class="login-error" role="alert"></div>
+      <form id="login-form" class="login-form">
+        <div class="form-group">
+          <label class="form-label" for="email">البريد الإلكتروني</label>
+          <input class="form-input" id="email" type="email" autocomplete="username" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="password">كلمة المرور</label>
+          <input class="form-input" id="password" type="password" autocomplete="current-password" required>
+        </div>
+        <button class="btn btn-primary login-btn" type="submit">تسجيل الدخول</button>
+      </form>
+      <details class="demo-account-details">
+        <summary>نسيت كلمة المرور؟</summary>
+        <form id="password-reset-form" class="login-form">
+          <div class="form-group">
+            <label class="form-label" for="reset-email">البريد الإلكتروني للحساب</label>
+            <input class="form-input" id="reset-email" type="email" autocomplete="email" required>
+          </div>
+          <button class="btn btn-secondary login-btn" type="submit">إرسال طلب استعادة للمدير</button>
+          <p id="password-reset-message" class="text-body-sm text-muted" aria-live="polite"></p>
+        </form>
+      </details>
+      <details class="demo-account-details">
+        <summary id="demo-account-summary">حسابات العرض التجريبية</summary>
+        <div class="demo-accounts" id="demo-accounts"></div>
+      </details>
+      <p class="login-footer">كلمة المرور التجريبية: 123456</p>
+    </section>
+  </main>
+  <script type="module">
+    import { initLoginPage } from '/js/pages/login.js';
+    initLoginPage();
+  </script>
+</body>
+</html>
